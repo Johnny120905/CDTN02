@@ -1,309 +1,155 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Architecture" id="zRX7HXn9QETwk7o4niZq">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1203" dy="742" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1460" pageHeight="1560" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <UserObject label="" plantUmlData="{&quot;data&quot;: &quot;@startuml\nskinparam monochrome true\nskinparam backgroundColor #FFFFFF\nskinparam shadowing false\nskinparam defaultFontSize 11\nskinparam rectangle {\n  RoundCorner 0\n  BackgroundColor #FFFFFF\n  BorderColor #000000\n}\nskinparam note {\n  BackgroundColor #FFFFFF\n  BorderColor #000000\n}\nskinparam ArrowColor #000000\n\n&#39; ===================== TẦNG 1 =====================\nrectangle \&quot;&lt;b&gt;Tầng 1 – Trình bày (Presentation)&lt;/b&gt;\\nReactJS 18.2 SPA, gọi API bằng Axios, real-time bằng Socket.IO Client\&quot; as L1 {\n  rectangle \&quot;Cổng Sinh viên\\nFR-SV-01 đến FR-SV-12\\n(56 Yêu cầu chức năng)\&quot; as P1\n  rectangle \&quot;Cổng Nhà tuyển dụng\\nFR-NTD-01 đến FR-NTD-12\\n(59 Yêu cầu chức năng)\&quot; as P2\n  rectangle \&quot;Trang Quản trị viên\\nFR-QTV-01 đến FR-QTV-11\\n(46 Yêu cầu chức năng)\&quot; as P3\n}\n\n&#39; ===================== TẦNG 2 =====================\nrectangle \&quot;&lt;b&gt;Tầng 2 – Nghiệp vụ (Business)&lt;/b&gt;\\nPython + Flask Blueprints, Flask-SocketIO\&quot; as L2 {\n  rectangle \&quot;Router\\n(các endpoint /api/...)\&quot; as B1\n  rectangle \&quot;Socket.IO\\n(online, gửi tin, đang gõ,\\nđã xem, gọi WebRTC)\&quot; as B2\n  rectangle \&quot;Middleware: xác thực JWT NFR-04,\\nphân quyền vai trò RBAC NFR-05,\\nRàng buộc 1 Email/Role duy nhất\&quot; as B3\n  rectangle \&quot;Middleware: kiểm tra dữ liệu đầu vào\\nNFR-07, kiểm tra tệp ≤ 10MB NFR-08\&quot; as B4\n\n  rectangle \&quot;AuthService: đăng ký, OTP,\\nđăng nhập, đổi MK, hủy TK\\n(FR-SV-01..02, FR-NTD-01..02, FR-QTV-01)\&quot; as S1\n  rectangle \&quot;StudentProfileService:\\nhồ sơ, thư giới thiệu,\\nkho CV GridFS (FR-SV-02, 08, 09)\&quot; as S2\n  rectangle \&quot;CompanyService: hồ sơ\\ndoanh nghiệp, GPKD GridFS,\\nlogo / ảnh bìa (FR-NTD-04, FR-QTV-04)\&quot; as S3\n  rectangle \&quot;JobService: tìm, lọc đa từ,\\nlưu việc làm, đăng tin,\\nchuyển trạng thái (FR-NTD-05, FR-SV-04..05)\&quot; as S4\n  rectangle \&quot;ApplicationService: nộp đơn,\\nchặn nộp trùng, hủy đơn,\\nduyệt ATS Kanban (FR-SV-06, FR-NTD-06)\&quot; as S5\n  rectangle \&quot;ReviewService: đánh giá\\nchéo 2 chiều SV - NTD,\\ntính điểm TB (FR-SV-10, FR-NTD-09, FR-QTV-07)\&quot; as S6\n\n  rectangle \&quot;ChatService: phòng chat cặp\\nSV – NTD, lọc từ cấm,\\ngọi WebRTC (FR-SV-11, FR-NTD-11)\&quot; as S7\n  rectangle \&quot;NotificationService:\\nphát &amp; quản lý thông báo đa kênh\\n(FR-SV-01.04, FR-NTD-01.04, FR-QTV-01.05)\&quot; as S8\n  rectangle \&quot;ReportService: báo cáo vi phạm,\\nmỗi đối tượng chỉ báo 1 lần, xử lý\\n(FR-SV-11.01, FR-NTD-10, FR-QTV-09)\&quot; as S9\n  rectangle \&quot;UserAdminService:\\nkhóa / mở khóa tài khoản,\\nbàn thẩm định GPKD (FR-QTV-03, FR-QTV-04)\&quot; as S10\n  rectangle \&quot;JobModerationService:\\nkiểm duyệt tin, danh sách\\ntừ khóa cấm (FR-QTV-05, FR-QTV-06)\&quot; as S11\n  rectangle \&quot;Category &amp; AnalyticsService:\\nngành nghề (FR-QTV-08),\\nDashboard KPI 2026 (FR-QTV-02)\&quot; as S12\n}\n\n&#39; ===================== TẦNG 3 =====================\nrectangle \&quot;&lt;b&gt;Tầng 3 – Truy cập dữ liệu (Data access)&lt;/b&gt;\\nPython + PyMongo Adapter, mẫu Repository\&quot; as L3 {\n  rectangle \&quot;UserRepository\\n(users, student_profiles,\\nemployers)\&quot; as R1\n  rectangle \&quot;ProfileRepository\\n(cover_letters, resumes,\\nGridFS)\&quot; as R2\n  rectangle \&quot;CompanyRepository\\n(company_profiles,\\nGridFS)\&quot; as R3\n  rectangle \&quot;JobRepository\\n(jobs, bookmarks)\&quot; as R4\n  rectangle \&quot;CategoryRepository\\n(categories)\&quot; as R5\n  rectangle \&quot;ApplicationRepository\\n(applications)\&quot; as R6\n  rectangle \&quot;ReviewRepository\\n(reviews)\&quot; as R7\n  rectangle \&quot;ChatRepository\\n(chat_rooms, messages,\\nbanned_keywords)\&quot; as R8\n  rectangle \&quot;NotificationRepository\\n(notifications)\&quot; as R9\n  rectangle \&quot;ReportRepository\\n(reports, audit_logs,\\nannouncements)\&quot; as R10\n}\n\n&#39; ===================== TẦNG 4 =====================\nrectangle \&quot;&lt;b&gt;Tầng 4 – Lưu trữ (Storage)&lt;/b&gt;\\nMongoDB Atlas – 18 Collections + GridFS Bucket theo ERD chuẩn (CDTN02_DB)\&quot; as L4 {\n  rectangle \&quot;users\&quot; as C1\n  rectangle \&quot;student_profiles\&quot; as C2\n  rectangle \&quot;employers\&quot; as C3\n  rectangle \&quot;company_profiles\&quot; as C4\n  rectangle \&quot;cover_letters\&quot; as C5\n  rectangle \&quot;resumes\&quot; as C6\n  rectangle \&quot;jobs\&quot; as C7\n  rectangle \&quot;categories\&quot; as C8\n  rectangle \&quot;bookmarks\&quot; as C9\n  rectangle \&quot;applications\&quot; as C10\n  rectangle \&quot;reviews\&quot; as C11\n  rectangle \&quot;chat_rooms\&quot; as C12\n  rectangle \&quot;messages\&quot; as C13\n  rectangle \&quot;notifications\&quot; as C14\n  rectangle \&quot;reports\&quot; as C15\n  rectangle \&quot;banned_keywords\&quot; as C16\n  rectangle \&quot;audit_logs\&quot; as C17\n  rectangle \&quot;announcements\&quot; as C18\n  rectangle \&quot;MongoDB GridFS Bucket (fs.files / fs.chunks):\\nCV PDF, GPKD PDF/Ảnh (&lt;= 10MB), logo, tệp chat\&quot; as X1\n  rectangle \&quot;Brevo HTTPS API v3 (cổng 443):\\nxác thực Email thật, gửi mã OTP\\n&amp; thông báo tự động\&quot; as X2\n}\n\n&#39; ===== Xếp hàng: -right- giữ cùng hàng, -down- đẩy xuống hàng dưới =====\nP1 -[hidden]right- P2\nP2 -[hidden]right- P3\nB1 -[hidden]right- B2\nB2 -[hidden]right- B3\nB3 -[hidden]right- B4\nS1 -[hidden]right- S2\nS2 -[hidden]right- S3\nS3 -[hidden]right- S4\nS4 -[hidden]right- S5\nS5 -[hidden]right- S6\nS7 -[hidden]right- S8\nS8 -[hidden]right- S9\nS9 -[hidden]right- S10\nS10 -[hidden]right- S11\nS11 -[hidden]right- S12\nR1 -[hidden]right- R2\nR2 -[hidden]right- R3\nR3 -[hidden]right- R4\nR4 -[hidden]right- R5\nR6 -[hidden]right- R7\nR7 -[hidden]right- R8\nR8 -[hidden]right- R9\nR9 -[hidden]right- R10\nC1 -[hidden]right- C2\nC2 -[hidden]right- C3\nC3 -[hidden]right- C4\nC4 -[hidden]right- C5\nC5 -[hidden]right- C6\nC6 -[hidden]right- C7\nC7 -[hidden]right- C8\nC8 -[hidden]right- C9\nC10 -[hidden]right- C11\nC11 -[hidden]right- C12\nC12 -[hidden]right- C13\nC13 -[hidden]right- C14\nC14 -[hidden]right- C15\nC15 -[hidden]right- C16\nC16 -[hidden]right- C17\nC17 -[hidden]right- C18\nX1 -[hidden]right- X2\nB1 -[hidden]down- S1\nB2 -[hidden]down- S2\nB3 -[hidden]down- S3\nB4 -[hidden]down- S4\nS1 -[hidden]down- S7\nS2 -[hidden]down- S8\nS3 -[hidden]down- S9\nS4 -[hidden]down- S10\nS5 -[hidden]down- S11\nS6 -[hidden]down- S12\nR1 -[hidden]down- R6\nR2 -[hidden]down- R7\nR3 -[hidden]down- R8\nR4 -[hidden]down- R9\nR5 -[hidden]down- R10\nC1 -[hidden]down- C10\nX1 -[hidden]down- X2\n\n&#39; ===================== Gọi giữa các tầng =====================\nL1 -down-&gt; L2 : HTTP + JSON (REST) và WebSocket (Socket.IO)\nL2 -down-&gt; L3 : gọi hàm Repository\nL3 -down-&gt; L4 : PyMongo\n\n&#39; ===================== Chú thích =====================\nlegend bottom left\n  &lt;b&gt;Chú thích:&lt;/b&gt; Mũi tên = Tầng trên gọi tầng dưới (phụ thuộc 1 chiều, không gọi ngược).\n  Mã trong ngoặc [FR-...] là mã yêu cầu chức năng chuẩn hóa từ Tonghop.xlsx (161 FRs).\n  &lt;b&gt;Phân công:&lt;/b&gt; Backend chính (Vũ Thế Long) | Frontend chính (Huỳnh Nguyễn Bảo Ngọc) | QA &amp; Test (Lê Thị Thuỳ Ngân).\nendlegend\n\n@enduml&quot;}" id="Lmtvks4RY7wiR-Wkk34V-1">
-          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10 42 10 10;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;Tầng 1 – Trình bày (Presentation)&lt;/b&gt;&lt;br&gt;ReactJS 18.2 SPA (Digital Light Dimension 8 cột), gọi API bằng Axios, real-time bằng Socket.IO Client" plantUmlId="c_0" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;" plantUmlBaseValue="&lt;b&gt;Tầng 1 – Trình bày (Presentation)&lt;/b&gt;&lt;br&gt;ReactJS (Web Responsive), gọi API bằng Axios, real-time bằng Socket.IO Client" id="Lmtvks4RY7wiR-Wkk34V-2">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="110" width="583" x="432.3299999999999" y="50" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Cổng Sinh viên&#xa;FR-SV-01 đến FR-SV-12&#xa;(56 Yêu cầu chức năng)" plantUmlId="n_1" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Cổng Sinh viên&#xa;FR 1.1 đến 1.10" id="Lmtvks4RY7wiR-Wkk34V-3">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="139" x="15" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Cổng Nhà tuyển dụng&#xa;FR-NTD-01 đến FR-NTD-12&#xa;(59 Yêu cầu chức năng)" plantUmlId="n_2" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Cổng Nhà tuyển dụng&#xa;FR 2.1 đến 2.9" id="Lmtvks4RY7wiR-Wkk34V-4">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="174" x="189" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Trang Quản trị viên&#xa;FR-QTV-01 đến FR-QTV-11&#xa;(46 Yêu cầu chức năng)" plantUmlId="n_3" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Trang Quản trị viên&#xa;FR 3.1 đến 3.9" id="Lmtvks4RY7wiR-Wkk34V-5">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="170" x="398" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;Tầng 2 – Nghiệp vụ (Business)&lt;/b&gt;&lt;br&gt;Python + Flask, Flask-SocketIO" plantUmlId="c_4" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;" plantUmlBaseValue="&lt;b&gt;Tầng 2 – Nghiệp vụ (Business)&lt;/b&gt;&lt;br&gt;Python + Flask, Flask-SocketIO" id="Lmtvks4RY7wiR-Wkk34V-6">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="360" width="1347.67" x="50" y="245" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Router&#xa;(các endpoint /api/...)" plantUmlId="n_5" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Router&#xa;(các endpoint /api/...)" id="Lmtvks4RY7wiR-Wkk34V-7">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="43.99002493765586" width="153.46873278068253" x="22.906510708119562" y="69.90002493765586" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Socket.IO&#xa;(online, gửi tin, đang gõ,&#xa;đã xem, gọi WebRTC)" plantUmlId="n_6" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Socket.IO&#xa;(online, gửi tin, đang gõ,&#xa;đã xem, gọi WebRTC)" id="Lmtvks4RY7wiR-Wkk34V-8">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="161.71973991942895" x="236.52623575005816" y="64.06002493765585" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Middleware: xác thực JWT NFR-04, phân quyền RBAC NFR-05, Ràng buộc 1 Email/Role" plantUmlId="n_7" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Middleware: xác thực JWT NFR-04,&#xa;phân quyền theo vai trò NFR-05" id="Lmtvks4RY7wiR-Wkk34V-9">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="43.99002493765586" width="174.09625062754847" x="460.52698280823347" y="69.90002493765586" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Middleware: kiểm tra dữ liệu đầu vào&#xa;NFR-07, kiểm tra tệp ≤ 10MB NFR-08" plantUmlId="n_8" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Middleware: kiểm tra dữ liệu đầu vào&#xa;NFR-07, kiểm tra tệp ≤ 10MB NFR-08" id="Lmtvks4RY7wiR-Wkk34V-10">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="43.99002493765586" width="194.72561151568775" x="690.5328244742395" y="69.90002493765586" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ApplicationService: nộp đơn, chặn trùng, hủy đơn, duyệt ATS (FR-SV-06, FR-NTD-06)" plantUmlId="n_13" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ApplicationService: nộp đơn,&#xa;chặn nộp trùng, hủy đơn,&#xa;duyệt / từ chối (1.5.6, 1.6, 2.5)" id="Lmtvks4RY7wiR-Wkk34V-11">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="161.71973991942895" x="933.2941169015638" y="69.90002493765587" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ReviewService: đánh giá chéo 2 chiều SV - NTD, tính điểm TB (FR-SV-10, FR-NTD-09, FR-QTV-07)" plantUmlId="n_14" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ReviewService: chỉ đánh giá&#xa;khi tin Hoàn thành, tính điểm&#xa;trung bình (1.7, 2.6, 3.6)" id="Lmtvks4RY7wiR-Wkk34V-12">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="183.1723584801695" x="1141.5852668152374" y="69.90002493765587" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Category &amp; AnalyticsService: ngành nghề (FR-QTV-08), Dashboard KPI 2026 (FR-QTV-02)" plantUmlId="n_20" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="CategoryService,&#xa;StatisticsService: danh mục&#xa;(3.7), thống kê (3.3)" id="Lmtvks4RY7wiR-Wkk34V-13">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66" width="183.17" x="1140.53" y="142.62" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="JobModerationService: kiểm duyệt tin, danh sách từ khóa cấm (FR-QTV-05, FR-QTV-06)" plantUmlId="n_19" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="JobModerationService:&#xa;ẩn / bỏ ẩn, xóa tin&#xa;vi phạm (3.5)" id="Lmtvks4RY7wiR-Wkk34V-14">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66" width="158" x="933.29" y="142.61999999999998" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="JobService: tìm, lọc đa từ, lưu việc làm, đăng tin, trạng thái (FR-NTD-05, FR-SV-04..05)" plantUmlId="n_12" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="JobService: tìm, lọc,&#xa;lưu việc làm, đăng tin,&#xa;chuyển trạng thái tin (1.5, 2.4)" id="Lmtvks4RY7wiR-Wkk34V-15">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="194.72376847441444" x="690.5389384329043" y="142.6182294264339" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="CompanyService: hồ sơ DN, GPKD GridFS, logo/ảnh bìa (FR-NTD-04, FR-QTV-04)" plantUmlId="n_11" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="CompanyService: hồ sơ&#xa;doanh nghiệp, tải lại GPKD,&#xa;logo / ảnh bìa (2.3)" id="Lmtvks4RY7wiR-Wkk34V-16">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="174.09625062754847" x="460.5267813804842" y="142.6182294264339" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="StudentProfileService: hồ sơ, thư giới thiệu, kho CV GridFS (FR-SV-02, 08, 09)" plantUmlId="n_10" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="StudentProfileService:&#xa;hồ sơ, thư giới thiệu,&#xa;CV mặc định (1.3, 1.4)" id="Lmtvks4RY7wiR-Wkk34V-17">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66084788029926" width="159.24443777780502" x="239.0062357500582" y="142.6182294264339" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="AuthService: đăng ký, OTP, đăng nhập, đổi MK, hủy TK (FR-SV-01..02, FR-NTD-01..02, FR-QTV-01)" plantUmlId="n_9" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="AuthService: đăng ký, OTP,&#xa;đăng nhập, đổi mật khẩu,&#xa;hủy tài khoản&#xa;(1.1, 1.2, 2.1, 2.2, 3.1, 3.2)" id="Lmtvks4RY7wiR-Wkk34V-18">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="70.02493765586036" width="153.46873278068253" x="22.906510708119562" y="142.6182294264339" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ChatService: phòng chat cặp SV – NTD, lọc từ cấm, gọi WebRTC (FR-SV-11, FR-NTD-11)" plantUmlId="n_15" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ChatService: phòng chat theo cặp&#xa;Sinh viên – Nhà tuyển dụng,&#xa;chế độ chỉ đọc, lọc từ cấm&#xa;(1.8, 1.10, 2.7, 2.9, 3.9)" id="Lmtvks4RY7wiR-Wkk34V-19">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="70.02" width="159.24" x="240.66" y="225.91" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="NotificationService: phát và quản lý thông báo đa kênh (FR-SV-01.04, FR-NTD-01.04, FR-QTV-01.05)" plantUmlId="n_16" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="NotificationService:&#xa;phát và quản lý thông báo&#xa;(1.9, 2.8)" id="Lmtvks4RY7wiR-Wkk34V-20">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66" width="170" x="460.53" y="226.91" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ReportService: báo cáo vi phạm, mỗi đối tượng chỉ báo 1 lần (FR-SV-11.01, FR-NTD-10, FR-QTV-09)" plantUmlId="n_17" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ReportService: báo cáo vi phạm,&#xa;mỗi tin chỉ báo 1 lần, xử lý&#xa;(1.5.7, 1.8.5, 2.5.6, 2.7.5, 3.8)" id="Lmtvks4RY7wiR-Wkk34V-21">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66" width="194.72" x="690.53" y="225.91000000000003" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="UserAdminService: khóa / mở khóa tài khoản, bàn thẩm định GPKD (FR-QTV-03, FR-QTV-04)" plantUmlId="n_18" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="UserAdminService:&#xa;khóa / mở khóa tài khoản,&#xa;duyệt GPKD (3.4)" id="Lmtvks4RY7wiR-Wkk34V-22">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-6" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="55.66" width="153.47" x="937.8199999999999" y="225.91" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;Tầng 3 – Truy cập dữ liệu (Data access)&lt;/b&gt;&lt;br&gt;Python + AtlasCollectionAdapter + PyMongo, mẫu Repository" plantUmlId="c_21" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;" plantUmlBaseValue="&lt;b&gt;Tầng 3 – Truy cập dữ liệu (Data access)&lt;/b&gt;&lt;br&gt;Python + PyMongo, mẫu Repository" id="Lmtvks4RY7wiR-Wkk34V-23">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="246" width="1082.54" x="182.55999999999983" y="690" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ProfileRepository&#xa;(cover_letters, resumes)" plantUmlId="n_23" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ProfileRepository&#xa;(cover_letters, resumes)" id="Lmtvks4RY7wiR-Wkk34V-24">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="206" x="253" y="62" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="CompanyRepository&#xa;(company_profiles)" plantUmlId="n_24" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="CompanyRepository&#xa;(company_profiles)" id="Lmtvks4RY7wiR-Wkk34V-25">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="169" x="494" y="62" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="JobRepository&#xa;(jobs, bookmarks)" plantUmlId="n_25" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="JobRepository&#xa;(jobs, bookmarks)" id="Lmtvks4RY7wiR-Wkk34V-26">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="158" x="701.28" y="62" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="CategoryRepository&#xa;(categories)" plantUmlId="n_26" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="CategoryRepository&#xa;(categories)" id="Lmtvks4RY7wiR-Wkk34V-27">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="170" x="897.54" y="62" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ApplicationRepository&#xa;(applications)" plantUmlId="n_27" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ApplicationRepository&#xa;(applications)" id="Lmtvks4RY7wiR-Wkk34V-28">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="182" x="39.38" y="172" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ReviewRepository&#xa;(reviews)" plantUmlId="n_28" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ReviewRepository&#xa;(reviews)" id="Lmtvks4RY7wiR-Wkk34V-29">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="158" x="265.27" y="172" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ChatRepository&#xa;(chat_rooms, messages,&#xa;banned_keywords)" plantUmlId="n_29" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ChatRepository&#xa;(chat_rooms, messages,&#xa;banned_keywords)" id="Lmtvks4RY7wiR-Wkk34V-30">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="62" width="201" x="458.27" y="172" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="NotificationRepository&#xa;(notifications)" plantUmlId="n_30" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="NotificationRepository&#xa;(notifications)" id="Lmtvks4RY7wiR-Wkk34V-31">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="183" x="694.27" y="172" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="ReportRepository&#xa;(reports)" plantUmlId="n_31" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="ReportRepository&#xa;(reports)" id="Lmtvks4RY7wiR-Wkk34V-32">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-23" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="154" x="912.27" y="172" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;Tầng 4 – Lưu trữ (Storage)&lt;/b&gt;&lt;br&gt;MongoDB Atlas – 18 Collections + GridFS Bucket theo ERD chuẩn (CDTN02_DB)" plantUmlId="c_32" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;" plantUmlBaseValue="&lt;b&gt;Tầng 4 – Lưu trữ (Storage)&lt;/b&gt;&lt;br&gt;MongoDB Atlas – 16 collection theo ERD; tệp lưu ở Cloud Storage, CSDL chỉ lưu URL" id="Lmtvks4RY7wiR-Wkk34V-33">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;verticalAlign=top;align=center;spacingTop=-4;fontSize=11;fontStyle=1;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="329" width="1280.8" x="83.43000000000006" y="1010" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="users" plantUmlId="n_33" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="users" id="Lmtvks4RY7wiR-Wkk34V-34">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="79" x="58.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="student_profiles" plantUmlId="n_34" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="student_profiles" id="Lmtvks4RY7wiR-Wkk34V-35">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="147" x="172.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="employers" plantUmlId="n_35" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="employers" id="Lmtvks4RY7wiR-Wkk34V-36">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="110" x="354.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="company_profiles" plantUmlId="n_36" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="company_profiles" id="Lmtvks4RY7wiR-Wkk34V-37">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="158" x="499.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="cover_letters" plantUmlId="n_37" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="cover_letters" id="Lmtvks4RY7wiR-Wkk34V-38">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="131" x="692.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="resumes" plantUmlId="n_38" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="resumes" id="Lmtvks4RY7wiR-Wkk34V-39">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="98" x="858.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="jobs" plantUmlId="n_39" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="jobs" id="Lmtvks4RY7wiR-Wkk34V-40">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="68" x="991.92" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="categories" plantUmlId="n_40" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="categories" id="Lmtvks4RY7wiR-Wkk34V-41">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="111" x="1122.22" y="49" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="bookmarks" plantUmlId="n_41" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="bookmarks" id="Lmtvks4RY7wiR-Wkk34V-42">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="114" x="63.79" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="applications" plantUmlId="n_42" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="applications" id="Lmtvks4RY7wiR-Wkk34V-43">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="119" x="212.79" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="reviews" plantUmlId="n_43" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="reviews" id="Lmtvks4RY7wiR-Wkk34V-44">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="95" x="368.7" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="chat_rooms" plantUmlId="n_44" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="chat_rooms" id="Lmtvks4RY7wiR-Wkk34V-45">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="118" x="515.3" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="messages" plantUmlId="n_45" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="messages" id="Lmtvks4RY7wiR-Wkk34V-46">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="106" x="668.3" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="notifications" plantUmlId="n_46" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="notifications" id="Lmtvks4RY7wiR-Wkk34V-47">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="120" x="823.8" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="reports" plantUmlId="n_47" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="reports" id="Lmtvks4RY7wiR-Wkk34V-48">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="91" x="978.8" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="banned_keywords" plantUmlId="n_48" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="banned_keywords" id="Lmtvks4RY7wiR-Wkk34V-49">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="161" x="1104.8" y="159" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="MongoDB GridFS Bucket: fs.files / fs.chunks (CV PDF, GPKD PDF/Ảnh &lt;= 10MB, tệp chat)" plantUmlId="n_49" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Cloud Storage: CV, GPKD (PDF),&#xa;logo / ảnh bìa (PNG, JPG), tệp chat" id="Lmtvks4RY7wiR-Wkk34V-50">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="263" x="15" y="268" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="Brevo HTTPS API v3 (cổng 443): xác thực Email thật, gửi mã OTP &amp; thông báo tự động" plantUmlId="n_50" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="Dịch vụ Email (SMTP):&#xa;gửi mã OTP" id="Lmtvks4RY7wiR-Wkk34V-51">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-33" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="49" width="183" x="609.3" y="268" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="HTTP + JSON (REST) và WebSocket (Socket.IO)" plantUmlId="e_51" plantUmlBaseStyle="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;curved=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="HTTP + JSON (REST) và WebSocket (Socket.IO)" id="Lmtvks4RY7wiR-Wkk34V-52">
-          <mxCell edge="1" parent="Lmtvks4RY7wiR-Wkk34V-1" source="Lmtvks4RY7wiR-Wkk34V-2" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="Lmtvks4RY7wiR-Wkk34V-6">
-            <mxGeometry relative="1" x="-0.1121" y="-114" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points">
-                <mxPoint x="730" y="205" />
-                <mxPoint x="730" y="205" />
-              </Array>
-              <mxPoint x="874.3" y="157.76" as="sourcePoint" />
-              <mxPoint x="876.6700000000001" y="216.90999999999997" as="targetPoint" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="gọi hàm Repository" plantUmlId="e_52" plantUmlBaseStyle="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;curved=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="gọi hàm Repository" id="Lmtvks4RY7wiR-Wkk34V-53">
-          <mxCell edge="1" parent="Lmtvks4RY7wiR-Wkk34V-1" source="Lmtvks4RY7wiR-Wkk34V-6" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="Lmtvks4RY7wiR-Wkk34V-23">
-            <mxGeometry relative="1" y="-50" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points">
-                <mxPoint x="730" y="650" />
-                <mxPoint x="730" y="650" />
-              </Array>
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="AtlasCollectionAdapter + PyMongo" plantUmlId="e_53" plantUmlBaseStyle="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;curved=0;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;" plantUmlBaseValue="PyMongo" id="Lmtvks4RY7wiR-Wkk34V-54">
-          <mxCell edge="1" parent="Lmtvks4RY7wiR-Wkk34V-1" source="Lmtvks4RY7wiR-Wkk34V-23" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;labelPosition=right;align=left;endArrow=classicThin;endFill=1;rounded=0;endSize=6;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="Lmtvks4RY7wiR-Wkk34V-33">
-            <mxGeometry relative="1" x="-0.0811" y="-20" as="geometry">
-              <mxPoint as="offset" />
-              <Array as="points">
-                <mxPoint x="730" y="960" />
-                <mxPoint x="730" y="960" />
-              </Array>
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <UserObject label="&lt;b&gt;Chú thích:&lt;/b&gt; Mũi tên = Tầng trên gọi tầng dưới (phụ thuộc 1 chiều, không gọi ngược). Mã trong ngoặc [FR-...] là mã chức năng chuẩn hóa từ Tonghop.xlsx (161 FRs). Phân công: Backend chính (Long) | Frontend chính (Ngọc) | QA &amp; Test (Ngân)." plantUmlId="legend_0" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=15;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacing=0;spacingLeft=5;spacingTop=1;whiteSpace=wrap;html=1;" plantUmlBaseValue="&lt;b&gt;Chú thích:&lt;/b&gt; mũi tên = tầng trên gọi tầng dưới (phụ thuộc một chiều, không gọi ngược, không bỏ qua tầng).&lt;br&gt;Số trong ngoặc là mã chức năng trong sheet Functional Requirement.&lt;br&gt;&lt;b&gt;Ngoài phạm vi:&lt;/b&gt; cổng thanh toán, giao dịch tiền thật, ứng dụng di động native." id="Lmtvks4RY7wiR-Wkk34V-55">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=1;absoluteArcSize=1;arcSize=15;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=14;align=left;verticalAlign=top;spacing=0;spacingLeft=5;spacingTop=1;whiteSpace=wrap;html=1;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="59.46" width="731.81" x="83.42999999999995" y="1400" as="geometry" />
-          </mxCell>
-        </UserObject>
-        <UserObject label="UserRepository&#xa;(users, student_profiles,&#xa;employers)" plantUmlId="n_22" plantUmlBaseStyle="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;" plantUmlBaseValue="UserRepository&#xa;(users, student_profiles,&#xa;employers)" id="Lmtvks4RY7wiR-Wkk34V-56">
-          <mxCell parent="Lmtvks4RY7wiR-Wkk34V-1" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;fontFamily=Tahoma;" vertex="1">
-            <mxGeometry height="62" width="203" x="197.9999999999999" y="745.5" as="geometry" />
-          </mxCell>
-        </UserObject>
+        <mxCell id="A-L1" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=12;fontStyle=0;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Tầng 1 – Trình bày (Presentation)&lt;/b&gt;&lt;br&gt;ReactJS 18.2 SPA (Digital Light Dimension), gọi API bằng fetch, real-time bằng Socket.IO Client" vertex="1">
+          <mxGeometry height="158" width="840" x="310" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="A-P1" parent="A-L1" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Cổng Sinh viên&lt;/b&gt;&lt;br&gt;FR-SV-01 đến FR-SV-12&lt;br&gt;(56 Yêu cầu chức năng)&lt;br&gt;&lt;i&gt;Phụ trách: Vũ Thế Long&lt;/i&gt;" vertex="1">
+          <mxGeometry height="88" width="245" x="25" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-P2" parent="A-L1" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Cổng Nhà tuyển dụng&lt;/b&gt;&lt;br&gt;FR-NTD-01 đến FR-NTD-12&lt;br&gt;(59 Yêu cầu chức năng)&lt;br&gt;&lt;i&gt;Phụ trách: Huỳnh Nguyễn Bảo Ngọc&lt;/i&gt;" vertex="1">
+          <mxGeometry height="88" width="245" x="298" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-P3" parent="A-L1" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Trang Quản trị viên&lt;/b&gt;&lt;br&gt;FR-QTV-01 đến FR-QTV-11&lt;br&gt;(46 Yêu cầu chức năng)&lt;br&gt;&lt;i&gt;Phụ trách: Lê Thị Thuỳ Ngân&lt;/i&gt;" vertex="1">
+          <mxGeometry height="88" width="245" x="570" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-L2" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=12;fontStyle=0;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Tầng 2 – API (Flask Blueprints &amp;amp; Middleware)&lt;/b&gt;&lt;br&gt;Python + Flask Blueprints, Flask-SocketIO (định tuyến, kiểm soát truy cập &amp;amp; xử lý nghiệp vụ trực tiếp)" vertex="1">
+          <mxGeometry height="490" width="1380" x="40" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="A-B1" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Router (Flask Blueprints)&lt;/b&gt;&lt;br&gt;Định tuyến REST API:&lt;br&gt;/api/auth/*, /api/student/*, /api/employer/*, /api/admin/*, /api/*" vertex="1">
+          <mxGeometry height="90" width="320" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-B2" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Socket.IO (/socket.io/)&lt;/b&gt;&lt;br&gt;Đẩy tin nhắn, thông báo, đồng bộ dữ liệu, tín hiệu WebRTC&lt;br&gt;&lt;i&gt;(Gửi tin nhắn đi qua REST API)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="320" x="360" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-B3" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Middleware (auth_middleware.py)&lt;/b&gt;&lt;br&gt;Xác thực JWT &amp;amp; phân quyền vai trò RBAC (&lt;b&gt;NFR-03&lt;/b&gt;)&lt;br&gt;Kiểm tra email trùng: 1 Email = 1 Role duy nhất" vertex="1">
+          <mxGeometry height="90" width="320" x="700" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-B4" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;Kiểm tra đầu vào &amp;amp; tệp tải lên&lt;/b&gt;&lt;br&gt;Email, mật khẩu, OTP 60s (&lt;b&gt;NFR-04&lt;/b&gt;)&lt;br&gt;Kiểm tra tệp ≤ 10MB &amp;amp; định dạng PDF/PNG/JPG (&lt;b&gt;NFR-05&lt;/b&gt;)" vertex="1">
+          <mxGeometry height="90" width="320" x="1040" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-BP-Auth" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=top;align=left;spacing=6;" value="&lt;b&gt;Auth Blueprint (/api/auth/*) – auth_routes.py&lt;/b&gt;&lt;br&gt;• Đăng ký tài khoản, gửi &amp;amp; xác thực mã OTP 60 giây, đăng nhập, đặt lại / đổi mật khẩu, hủy tài khoản&lt;br&gt;• Kiểm tra email trùng (Unique Email – 1 Email / 1 Role), khôi phục trạng thái active khi đăng nhập lại&lt;br&gt;(FR-SV-01..02, FR-NTD-01..02, FR-QTV-01)" vertex="1">
+          <mxGeometry height="152" width="433" x="20" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="A-BP-Student" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=top;align=left;spacing=6;" value="&lt;b&gt;Student Blueprint (/api/student/*) – student_routes.py&lt;/b&gt; &lt;i&gt;(Vũ Thế Long)&lt;/i&gt;&lt;br&gt;• Hồ sơ cá nhân, kho CV PDF lưu GridFS (&lt;b&gt;FR-SV-08, 09&lt;/b&gt;)&lt;br&gt;• Lưu việc làm (/bookmarks), nộp đơn, chặn nộp trùng, hủy đơn, theo dõi lịch ca làm (FR-SV-05..07)&lt;br&gt;• Đánh giá Nhà tuyển dụng 2 chiều &lt;strong&gt;(FR-SV-10)&lt;/strong&gt; &amp;amp; quản lý thông báo SV &lt;strong&gt;(FR-SV-02.06)&lt;/strong&gt;" vertex="1">
+          <mxGeometry height="152" width="433" x="473" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="A-BP-Employer" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=top;align=left;spacing=6;" value="&lt;b&gt;Employer Blueprint (/api/employer/*) – employer_routes.py&lt;/b&gt; &lt;i&gt;(Huỳnh Nguyễn Bảo Ngọc)&lt;/i&gt;&lt;br&gt;• Hồ sơ doanh nghiệp (/company), tải GPKD PDF lưu GridFS, logo/ảnh bìa (FR-NTD-04)&lt;br&gt;• Đăng, sửa, chuyển trạng thái tin tuyển dụng, quét từ cấm tự động (FR-NTD-05)&lt;br&gt;• Quản trị ứng viên ATS Kanban, lịch phỏng vấn, chấm công ca làm, đánh giá SV (FR-NTD-06..09)" vertex="1">
+          <mxGeometry height="152" width="434" x="926" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="A-BP-Common" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=top;align=left;spacing=6;" value="&lt;b&gt;Common Blueprint (/api/*) – common_routes.py&lt;/b&gt;&lt;br&gt;• Khám phá, tìm kiếm &amp;amp; lọc việc làm đa từ (/api/jobs, FR-SV-04), danh mục công khai (/api/categories)&lt;br&gt;• Nhắn tin theo phòng cặp SV–NTD qua REST, lọc từ cấm &amp;amp; lịch sử cuộc gọi WebRTC (/api/chat, FR-SV-11, FR-NTD-11)&lt;br&gt;• Gửi &amp;amp; theo dõi báo cáo vi phạm (/api/reports, FR-SV-11.01, FR-NTD-10); tải/đọc tệp GridFS (/api/upload, /api/files); thông báo (/api/notifications)" vertex="1">
+          <mxGeometry height="142" width="660" x="20" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="A-BP-Admin" parent="A-L2" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=top;align=left;spacing=6;" value="&lt;b&gt;Admin Blueprint (/api/admin/*) – admin_routes.py&lt;/b&gt; &lt;i&gt;(Lê Thị Thuỳ Ngân)&lt;/i&gt;&lt;br&gt;• Dashboard KPI thống kê tăng trưởng (/dashboard, FR-QTV-02); khóa/mở khóa TK &amp;amp; bàn thẩm định GPKD (/users, /employers, FR-QTV-03..04)&lt;br&gt;• Kiểm duyệt tin tuyển dụng &amp;amp; quản lý danh sách từ khóa cấm (/jobs, /banned-keywords, FR-QTV-05..06)&lt;br&gt;• Kiểm duyệt đánh giá 2 chiều (/reviews, FR-QTV-07); Master Data (/categories, FR-QTV-08); xử lý báo cáo vi phạm (/reports, FR-QTV-09)&lt;br&gt;• &lt;b&gt;Nhật ký hoạt động (Audit Log) &amp;amp; Thông báo hệ thống (/audit-logs, /announcements, FR-QTV-10)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="142" width="660" x="700" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="A-L3" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=12;fontStyle=0;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Tầng 3 – Core (Lõi dùng chung)&lt;/b&gt;&lt;br&gt;Python Core Modules (Backend/src/core/): truy cập dữ liệu trực tiếp qua db_manager &amp;amp; AtlasCollectionAdapter" vertex="1">
+          <mxGeometry height="180" width="1380" x="40" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="A-C1" parent="A-L3" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;database.py&lt;/b&gt;&lt;br&gt;&lt;b&gt;db_manager&lt;/b&gt; &amp;amp; &lt;b&gt;AtlasCollectionAdapter&lt;/b&gt;&lt;br&gt;PyMongo kết nối 18 Collections + GridFS Bucket (lưu/đọc/xóa tệp ≤ 10MB)" vertex="1">
+          <mxGeometry height="110" width="256" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-C2" parent="A-L3" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;security.py&lt;/b&gt;&lt;br&gt;Băm mật khẩu PBKDF2-HMAC-SHA256 (100.000 vòng), tạo/giải mã JWT (NFR-03), kiểm tra email &amp;amp; mật khẩu (NFR-04)" vertex="1">
+          <mxGeometry height="110" width="256" x="291" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-C3" parent="A-L3" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;socket_service.py&lt;/b&gt;&lt;br&gt;Flask-SocketIO đẩy tin nhắn, thông báo, đồng bộ dữ liệu &amp;amp; tín hiệu WebRTC (Offer / Answer / ICE)" vertex="1">
+          <mxGeometry height="110" width="256" x="562" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-C4" parent="A-L3" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;notification_service.py&lt;/b&gt;&lt;br&gt;Tạo, lưu &amp;amp; phát thông báo đa kênh realtime&lt;br&gt;(&lt;b&gt;FR-SV-02.06, FR-NTD-02.06, FR-QTV-01.05&lt;/b&gt;)" vertex="1">
+          <mxGeometry height="110" width="256" x="833" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-C5" parent="A-L3" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;email_service.py&lt;/b&gt;&lt;br&gt;Gọi Brevo HTTPS API v3 (cổng 443) + Fallback Brevo SMTP&lt;br&gt;(chỉ gửi mã OTP 60 giây)" vertex="1">
+          <mxGeometry height="110" width="256" x="1104" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-L4-Label" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontFamily=Tahoma;fontColor=#000000;" value="&lt;b&gt;Tầng 4 – Lưu trữ và dịch vụ ngoài (Storage &amp;amp; External Services)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="700" x="40" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="A-L4-Storage" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;verticalAlign=top;align=center;spacingTop=6;fontSize=12;fontStyle=0;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Lưu trữ dữ liệu – MongoDB Atlas (CDTN02_DB)&lt;/b&gt;&lt;br&gt;18 Collections theo ERD chuẩn + GridFS Bucket" vertex="1">
+          <mxGeometry height="295" width="1060" x="40" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-0" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="users" vertex="1">
+          <mxGeometry height="48" width="106" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-1" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="student_profiles" vertex="1">
+          <mxGeometry height="48" width="106" x="134" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-2" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="employers" vertex="1">
+          <mxGeometry height="48" width="106" x="248" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-3" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="company_profiles" vertex="1">
+          <mxGeometry height="48" width="106" x="362" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-4" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;div&gt;cover_letters&lt;/div&gt;&lt;div&gt;(không dùng trên UI)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="106" x="476" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-5" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="resumes" vertex="1">
+          <mxGeometry height="48" width="106" x="590" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-6" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="jobs" vertex="1">
+          <mxGeometry height="48" width="106" x="704" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-7" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="categories" vertex="1">
+          <mxGeometry height="48" width="106" x="818" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col1-8" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="bookmarks" vertex="1">
+          <mxGeometry height="48" width="106" x="932" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-0" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="applications" vertex="1">
+          <mxGeometry height="48" width="106" x="20" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-1" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="reviews" vertex="1">
+          <mxGeometry height="48" width="106" x="134" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-2" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="chat_rooms&lt;br&gt;(dự phòng)" vertex="1">
+          <mxGeometry height="48" width="106" x="248" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-3" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="messages" vertex="1">
+          <mxGeometry height="48" width="106" x="362" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-4" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="notifications" vertex="1">
+          <mxGeometry height="48" width="106" x="476" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-5" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="reports" vertex="1">
+          <mxGeometry height="48" width="106" x="590" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-6" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="banned_keywords" vertex="1">
+          <mxGeometry height="48" width="106" x="704" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-7" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="audit_logs" vertex="1">
+          <mxGeometry height="48" width="106" x="818" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Col2-8" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="announcements" vertex="1">
+          <mxGeometry height="48" width="106" x="932" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="A-GridFS" parent="A-L4-Storage" style="rounded=0;absoluteArcSize=1;arcSize=3;strokeWidth=1;fillColor=#FFFFFF;strokeColor=#000000;whiteSpace=wrap;fontSize=11;shadow=0;html=1;fontFamily=Tahoma;verticalAlign=middle;align=center;spacing=5;" value="&lt;b&gt;MongoDB GridFS Bucket (fs.files / fs.chunks)&lt;/b&gt;&lt;br&gt;Lưu trữ tệp nhị phân: CV PDF, &lt;b&gt;GPKD chỉ PDF (≤ 10MB)&lt;/b&gt;, logo / ảnh bìa (PNG/JPG), ảnh &amp;amp; tệp đính kèm chat" vertex="1">
+          <mxGeometry height="86" width="1020" x="20" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="A-L4-Brevo" parent="1" style="rounded=0;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;dashed=1;dashPattern=6 4;verticalAlign=top;align=center;spacing=10;fontSize=11;whiteSpace=wrap;shadow=0;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Dịch vụ ngoài – Brevo&lt;/b&gt;&lt;hr&gt;&lt;b&gt;Brevo HTTPS API v3 (cổng 443)&lt;/b&gt;&lt;br&gt;+ &lt;b&gt;Fallback Brevo SMTP&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Xác thực Email thật (@gmail.com)&lt;br&gt;• &lt;b&gt;Chỉ gửi mã OTP&lt;/b&gt;&lt;br&gt;(Đăng ký / Quên mật khẩu,&lt;br&gt;hiệu lực 60 giây)" vertex="1">
+          <mxGeometry height="295" width="290" x="1130" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="A-Legend" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=none;strokeColor=#000000;strokeWidth=1;fontColor=#000000;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=10;whiteSpace=wrap;html=1;fontFamily=Tahoma;" value="&lt;b&gt;Chú thích:&lt;/b&gt; Mũi tên = Tầng trên gọi tầng dưới (phụ thuộc 1 chiều). Mã [FR-...] / [NFR-...] đối chiếu theo Tonghop.xlsx (161 FRs, 13 NFRs). Khung nét đứt = Dịch vụ ngoài (Brevo), tách riêng khỏi khu vực lưu trữ dữ liệu.&lt;br&gt;&lt;b&gt;Phân công theo vai trò:&lt;/b&gt; Sinh viên (Vũ Thế Long) | Nhà tuyển dụng (Huỳnh Nguyễn Bảo Ngọc) | Quản trị viên (Lê Thị Thuỳ Ngân)." vertex="1">
+          <mxGeometry height="55" width="1380" x="40" y="1395" as="geometry" />
+        </mxCell>
+        <mxCell id="A-E1" edge="1" parent="1" source="A-L1" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;endArrow=classicThin;endFill=1;rounded=0;endSize=6;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="A-L2" value="HTTP + JSON (fetch REST) và WebSocket (Socket.IO)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A-E2" edge="1" parent="1" source="A-L2" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;endArrow=classicThin;endFill=1;rounded=0;endSize=6;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="A-L3" value="Gọi hàm các module Core (db_manager, security, socket, notification, email)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A-E3" edge="1" parent="1" source="A-C1" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;endArrow=classicThin;endFill=1;rounded=0;endSize=6;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="A-L4-Storage" value="db_manager / AtlasCollectionAdapter (PyMongo &amp;amp; GridFS)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="188" y="1020" />
+              <mxPoint x="570" y="1020" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A-E4" edge="1" parent="1" source="A-C5" style="strokeColor=#000000;fontColor=#000000;fontSize=11;html=1;labelBackgroundColor=#FFFFFF;endArrow=classicThin;endFill=1;rounded=0;endSize=6;edgeStyle=orthogonalEdgeStyle;fontFamily=Tahoma;" target="A-L4-Brevo" value="HTTPS API v3 (443) / Fallback SMTP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
