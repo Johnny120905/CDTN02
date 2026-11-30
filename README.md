@@ -17,22 +17,21 @@ Khi loại trừ các thư mục phụ thuộc/cache sinh tự động khi build
 
 | Thư mục cấp 1 | Số thư mục nhỏ bên trong | Tổng thư mục trong nhánh | Số tệp tin | Vai trò chính |
 |---|---:|---:|---:|---|
-| *Thư mục gốc (`CDTN02/`)* | — | — | **10** | Cấu hình Git, Docker, Render Blueprint, script khởi chạy nhanh và `CLAUDE.md`. |
+| *Thư mục gốc (`CDTN02/`)* | — | — | **9** | Cấu hình Git, Docker, Render Blueprint và script khởi chạy nhanh. |
 | `Backend/` | 9 | 10 | **15** | Máy chủ Python Flask RESTful + Socket.IO + Bảo mật + Kết nối MongoDB Atlas & GridFS. |
 | `frontend/` | 9 | 10 | **41** | Giao diện SPA React 18 (*Digital Light Dimension*), Logo 3D WebGL & WebRTC Video Call. |
 | `tailieu/` | 2 | 3 | **27** | Tài liệu học phần, 5 sơ đồ `.drawio` (kiến trúc, ERD, WBS), bảng tổng hợp đặc tả `Tonghop.xlsx`, bảng chấm công `Chamcong.xlsx` và 6 báo cáo `.md` đồng bộ. |
 | `test/` | 11 | 12 | **29** | Bộ kiểm thử lai `255` Test Cases Excel + Selenium WebDriver Java POM & `HttpClient` + `64` test Python gọi thẳng Backend. |
-| **TỔNG CỘNG** | **31** | **35** | **122** | **Full-stack Monorepo (Frontend + Backend + Test + Docs + Deploy)** |
+| **TỔNG CỘNG** | **31** | **35** | **121** | **Full-stack Monorepo (Frontend + Backend + Test + Docs + Deploy)** |
 
 ---
 
-### Cây thư mục chi tiết & Chú thích từng tệp (`35` thư mục · `122` tệp)
+### Cây thư mục chi tiết & Chú thích từng tệp (`35` thư mục · `121` tệp)
 
 ```text
-CDTN02/                                      # Thư mục gốc của toàn bộ dự án (10 tệp cấu hình/chạy gốc)
+CDTN02/                                      # Thư mục gốc của toàn bộ dự án (9 tệp cấu hình/chạy gốc)
 ├── .dockerignore                                 # Loại trừ .git, .env, node_modules, tailieu, test khi đóng gói Docker
 ├── .gitignore                                    # Chặn đẩy tệp nhạy cảm (.env, test/cookies/, local_db_store.json, build cache) lên Git
-├── CLAUDE.md                                     # Hướng dẫn cho trợ lý AI (Claude Code): lệnh chạy, cấu trúc mã nguồn, quy ước của dự án
 ├── Dockerfile                                    # Multi-stage build: Node 20 build frontend/dist rồi chạy Python 3.11 Flask cổng 8002
 ├── README.md                                     # Tài liệu hướng dẫn cấu trúc, tái tạo từ đầu, phát triển và triển khai (tệp này)
 ├── docker-compose.yml                            # Khởi chạy container nội bộ mở cổng 8002 + 3 cổng role 3001/3002/3003
